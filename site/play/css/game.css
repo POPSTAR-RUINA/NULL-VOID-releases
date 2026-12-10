@@ -1,0 +1,269 @@
+/* NULL//VOID in the browser: the Godot themes (GameplayTheme.tres, TerminalTheme.tres) and scene layouts, in CSS.
+   Everything inside #app is laid out at the Godot base size (1280×720, "canvas_items" / "expand") and scaled. */
+
+:root {
+  --font: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  --label: rgb(194, 212, 204);
+  --plain: rgb(204, 222, 214);
+  --dim: rgb(120, 135, 133);
+  --ok: rgb(128, 209, 148);
+  --warn: rgb(235, 179, 92);
+  --fail: rgb(237, 107, 92);
+  --focus: rgb(140, 255, 166);
+  --amber: rgb(217, 158, 71);
+  --button-text: rgb(219, 184, 115);
+  --button-hover: rgb(247, 217, 153);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: rgb(5, 6, 7);
+  color: var(--label);
+  font: 15px/1.25 var(--font);
+}
+
+#world {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  /* The world is drawn at half strength so that lights up to 2x fit in 8 bits (world.js). */
+  filter: brightness(2);
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  background: url("../art/ui/vignette.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+#app {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--button-text);
+  background: rgb(23, 28, 28);
+  border: 1px solid rgb(66, 82, 79);
+  padding: 4px 12px;
+  cursor: pointer;
+}
+button:hover { background: rgb(33, 40, 38); border-color: rgb(107, 128, 120); color: var(--button-hover); }
+button:focus-visible, button:focus { outline: none; border-color: var(--amber); color: var(--button-hover); }
+button:active { background: rgb(51, 38, 18); border-color: var(--amber); }
+button:disabled { background: rgb(15, 18, 18); border-color: rgb(36, 43, 43); color: rgb(92, 102, 99); cursor: default; }
+
+/* ---- main menu (TerminalTheme: green, 20 px) ---- */
+
+.menu {
+  position: absolute;
+  inset: 0;
+  background: rgb(5, 8, 8);
+  color: rgb(140, 255, 166);
+  font-size: 20px;
+}
+.menu-centre { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.menu-column { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.menu h1 { margin: 0; font-size: 72px; font-weight: normal; line-height: 1.1; }
+.menu-spacer { height: 32px; }
+.menu-button {
+  min-width: 260px;
+  font-size: 20px;
+  color: rgb(140, 255, 166);
+  background: rgb(26, 31, 31);
+  border: 1px solid rgb(51, 61, 61);
+  padding: 4px 12px;
+}
+.menu-button:hover, .menu-button:focus { color: rgb(217, 255, 230); border-color: rgb(140, 255, 166); background: rgb(31, 38, 38); }
+.menu-button.wide { min-width: 300px; }
+.menu-status { margin: 0; font-size: 14px; opacity: 0.6; }
+.menu-loading { margin: 0; font-size: 22px; }
+.menu-version { position: absolute; right: 16px; bottom: 12px; margin: 0; font-size: 16px; opacity: 0.5; }
+.offer { gap: 14px; }
+.offer h2 { margin: 0; font-size: 22px; font-weight: normal; }
+.offer p { margin: 0; width: 560px; font-size: 16px; text-align: center; opacity: 0.8; }
+
+/* ---- run ---- */
+
+.run { position: absolute; inset: 0; }
+.hud { position: absolute; inset: 8px 10px 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 5px 10px;
+  background: rgba(8, 9, 10, 0.78);
+  border-bottom: 1px solid rgba(51, 64, 64, 0.9);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.topbar .room { font-size: 15px; color: rgb(235, 219, 184); }
+.topbar .spacer { flex: 1; }
+.topbar .terminal-name { color: rgb(242, 199, 122); }
+.topbar .terminal-id { color: rgb(128, 148, 143); }
+.topbar .hud-button { font-size: 13px; }
+#hud-safety.safe { color: var(--ok); }
+#hud-safety.exposed { color: var(--warn); }
+
+.middle { flex: 1; display: flex; gap: 10px; min-height: 0; }
+.left { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; align-items: flex-start; }
+.left-spacer { flex: 1; }
+
+.float {
+  padding: 8px 10px;
+  background: rgba(8, 9, 10, 0.8);
+  border: 1px solid rgba(51, 64, 64, 0.9);
+}
+.panel-title { font-size: 13px; color: rgb(128, 148, 143); }
+.map-panel { width: 380px; display: flex; flex-direction: column; gap: 4px; }
+#map { width: 360px; height: 200px; }
+.legend { font-size: 12px; }
+.systems { font-size: 12px; white-space: pre; min-height: 90px; }
+
+.training {
+  width: 466px;
+  padding: 7px 12px;
+  background: rgba(6, 8, 8, 0.9);
+  border: solid rgba(235, 179, 92, 0.85);
+  border-width: 2px 1px 1px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+.t-header { font-size: 12px; color: var(--dim); }
+.t-title { font-size: 18px; color: var(--warn); }
+.t-text { font-size: 15px; color: var(--plain); }
+.t-keys { font-size: 15px; color: var(--focus); }
+.t-feedback { font-size: 14px; color: var(--ok); }
+.t-feedback.Retry { color: var(--warn); }
+.t-feedback.Progress { color: var(--plain); }
+.t-footer { font-size: 12px; color: var(--dim); }
+
+.notice { font-size: 16px; color: var(--fail); }
+.hints { font-size: 12px; color: var(--dim); min-width: 420px; }
+
+/* The Personal Deck (TerminalPanel: stretch ratio 1.6 beside the left column). */
+.deck {
+  flex: 1.6 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  background: rgba(6, 8, 8, 0.93);
+  border: solid rgba(92, 140, 148, 0.85);
+  border-width: 2px 1px 1px 2px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+.deck.combat { opacity: 0.72; }
+.deck-title { font-size: 13px; color: var(--focus); }
+.deck.combat .deck-title { color: var(--warn); }
+.deck-layout { flex: 1; display: flex; gap: 8px; min-height: 0; }
+.schema-column { width: 262px; flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.console-column { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+
+.well {
+  background: rgb(6, 8, 9);
+  border: 1px solid rgb(36, 46, 46);
+  color: var(--plain);
+}
+.schema { flex: 1; overflow: auto; font-size: 14px; padding: 4px 0; user-select: none; }
+.schema .table, .schema .column { display: flex; padding: 1px 8px; cursor: default; white-space: nowrap; }
+.schema .table { color: var(--warn); }
+.schema .table::before { content: "⌄ "; color: var(--dim); }
+.schema .table.collapsed::before { content: "› "; }
+.schema .column { padding-left: 24px; border-bottom: 1px solid rgb(31, 38, 38); }
+.schema .column .name { flex: 1; }
+.schema .column .type { width: 70px; color: var(--dim); }
+.schema .selected { color: rgb(247, 224, 173); background: rgb(41, 33, 18); }
+
+.editor {
+  height: 118px;
+  flex: none;
+  resize: none;
+  font: 15px/1.4 var(--font);
+  color: rgb(224, 237, 230);
+  caret-color: rgb(242, 179, 82);
+  padding: 6px 8px;
+  outline: none;
+}
+.editor:focus { border-color: var(--amber); }
+.editor::placeholder { color: rgb(92, 107, 105); }
+.editor::selection { background: rgb(77, 61, 31); }
+.editor-bar { display: flex; align-items: center; gap: 12px; }
+.editor-hint { flex: 1; font-size: 12px; color: rgb(107, 122, 120); white-space: nowrap; overflow: hidden; }
+.status { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.status.ok { color: var(--ok); } .status.warn { color: var(--warn); } .status.fail { color: var(--fail); }
+.status.dim { color: var(--dim); } .status.plain { color: var(--label); }
+.results { flex: 1.6 1 0; overflow: auto; min-height: 0; }
+.results table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.results th {
+  position: sticky; top: 0; background: rgb(18, 22, 22); color: var(--button-text); font-weight: normal;
+  text-align: center; padding: 2px 8px; border-bottom: 1px solid rgb(36, 46, 46);
+}
+.results td { padding: 1px 8px 1px 16px; white-space: nowrap; overflow: hidden; border-bottom: 1px solid rgb(26, 32, 32); }
+.results td.null { color: rgb(107, 120, 117); }
+.messages { flex: 1 1 0; overflow: auto; min-height: 0; padding: 4px 8px; white-space: pre-wrap; user-select: text; }
+.line.ok { color: var(--ok); } .line.warn { color: var(--warn); } .line.fail { color: var(--fail); }
+.line.dim { color: var(--dim); } .line.plain { color: var(--plain); }
+
+/* The pause menu (built in code: centred, border (0.36, 0.55, 0.58, 0.9), margin 18). */
+.pause {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 18px;
+  background: rgba(6, 8, 8, 0.95);
+  border: solid rgba(92, 140, 148, 0.9);
+  border-width: 2px 1px 1px 2px;
+}
+.pause-title { font-size: 22px; text-align: center; }
+.pause-detail { font-size: 15px; color: var(--plain); width: 420px; text-align: center; }
+.pause-button { min-width: 320px; }
+
+.cheat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64px;
+  text-align: center;
+  font-size: 20px;
+  color: rgb(247, 217, 153);
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 4px #000;
+  pointer-events: none;
+}
+.error { position: absolute; left: 16px; right: 16px; bottom: 12px; color: rgb(255, 89, 89); }
+
+.boot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgb(5, 8, 8);
+  color: rgb(140, 255, 166);
+}
+.boot-title { margin: 0 0 24px; font-size: 56px; }
+.boot-status { margin: 0; font-size: 18px; opacity: 0.8; }

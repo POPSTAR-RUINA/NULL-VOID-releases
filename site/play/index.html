@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NULL//VOID</title>
+<meta name="description" content="NULL//VOID in the browser: a 2D real-time action platformer where SQL is your tactical interface.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="world" aria-label="The facility in side view"></canvas>
+<div id="vignette" hidden></div>
+
+<div id="app">
+  <!-- The main menu (MainMenuScreen.tscn). -->
+  <section id="menu" class="menu" hidden>
+    <div class="menu-centre">
+      <div id="menu-main" class="menu-column">
+        <h1 id="menu-title">NULL//VOID</h1>
+        <div class="menu-spacer"></div>
+        <button id="menu-new" class="menu-button"></button>
+        <button id="menu-training" class="menu-button"></button>
+        <button id="menu-quit" class="menu-button"></button>
+        <p id="menu-status" class="menu-status"></p>
+      </div>
+      <div id="menu-offer" class="menu-column offer" hidden>
+        <h2 id="offer-title"></h2>
+        <p id="offer-text"></p>
+        <button id="offer-begin" class="menu-button wide"></button>
+        <button id="offer-skip" class="menu-button wide"></button>
+      </div>
+      <p id="menu-loading" class="menu-loading" hidden></p>
+    </div>
+    <p id="menu-version" class="menu-version"></p>
+  </section>
+
+  <!-- The run (GameplayScreen.tscn). -->
+  <section id="run" class="run" hidden>
+    <div class="hud">
+      <header class="topbar">
+        <span id="hud-room" class="room"></span>
+        <span class="spacer"></span>
+        <span id="hud-terminal" class="terminal-name"></span>
+        <span id="hud-id" class="terminal-id"></span>
+        <span id="hud-access"></span>
+        <span id="hud-safety"></span>
+        <span id="hud-step"></span>
+        <button id="hud-deck" class="hud-button" tabindex="-1"></button>
+        <button id="hud-map" class="hud-button" tabindex="-1"></button>
+        <button id="hud-exit" class="hud-button" tabindex="-1"></button>
+      </header>
+      <div class="middle">
+        <div class="left">
+          <div id="training" class="training" hidden>
+            <div id="training-header" class="t-header"></div>
+            <div id="training-title" class="t-title"></div>
+            <div id="training-text" class="t-text"></div>
+            <div id="training-keys" class="t-keys"></div>
+            <div id="training-feedback" class="t-feedback" hidden></div>
+            <div id="training-footer" class="t-footer"></div>
+          </div>
+          <div id="map-panel" class="float map-panel" hidden>
+            <div id="map-title" class="panel-title"></div>
+            <canvas id="map" width="360" height="200"></canvas>
+            <div id="map-legend" class="legend"></div>
+            <div id="systems-title" class="panel-title"></div>
+            <div id="systems" class="systems"></div>
+          </div>
+          <div class="left-spacer"></div>
+          <div id="notice" class="notice" hidden></div>
+          <div id="hints" class="hints"></div>
+        </div>
+        <div id="deck" class="deck" hidden>
+          <div id="deck-title" class="deck-title"></div>
+          <div class="deck-layout">
+            <div class="schema-column">
+              <div id="schema-title" class="panel-title"></div>
+              <div id="schema" class="well schema" role="tree"></div>
+            </div>
+            <div class="console-column">
+              <textarea id="editor" class="well editor" spellcheck="false" autocomplete="off" autocapitalize="off"
+                        placeholder="SELECT * FROM information_schema.tables"></textarea>
+              <div class="editor-bar">
+                <button id="execute" class="deck-button" disabled></button>
+                <span id="editor-hint" class="editor-hint"></span>
+              </div>
+              <div id="status" class="status"></div>
+              <div id="results" class="well results"></div>
+              <div id="messages" class="well messages"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="pause" class="pause" hidden>
+      <div id="pause-title" class="pause-title"></div>
+      <div id="pause-detail" class="pause-detail" hidden></div>
+      <button id="pause-resume" class="pause-button" data-button="resume"></button>
+      <button id="pause-beginRun" class="pause-button" data-button="beginRun"></button>
+      <button id="pause-restart" class="pause-button" data-button="restart"></button>
+      <button id="pause-skipTraining" class="pause-button" data-button="skipTraining"></button>
+      <button id="pause-mainMenu" class="pause-button" data-button="mainMenu"></button>
+    </div>
+  </section>
+
+  <div id="cheat" class="cheat" hidden></div>
+  <div id="error" class="error" hidden></div>
+</div>
+
+<div id="boot" class="boot">
+  <p class="boot-title">NULL//VOID</p>
+  <p id="boot-status" class="boot-status">LOADING…</p>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

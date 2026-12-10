@@ -62,6 +62,9 @@
     border: 1px solid var(--green);
   }
   .btn:hover { background: #95eba8; }
+  .btn.secondary { color: var(--green); background: transparent; }
+  .btn.secondary:hover { background: rgba(120, 224, 143, 0.12); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .download .meta { color: var(--muted); font-size: 13px; }
 
   figure { margin: 0; }
@@ -121,13 +124,22 @@
     <h1>NULL//VOID</h1>
     <p class="tag en">A 2D real-time action platformer where SQL is your tactical interface.</p>
     <p class="tag ru">Двумерный платформер в реальном времени, где SQL — ваш тактический интерфейс.</p>
-    <p class="status en">Early Alpha · Windows · free</p>
-    <p class="status ru">Ранняя альфа · Windows · бесплатно</p>
+    <p class="status en">Early Alpha · in the browser or on Windows · free</p>
+    <p class="status ru">Ранняя альфа · в браузере или на Windows · бесплатно</p>
 
     <div class="download">
-      <a class="btn" id="download" href="https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases/latest/download/NULL-VOID-windows-x64.zip">
-        <span class="en">Download for Windows</span><span class="ru">Скачать для Windows</span>
-      </a>
+      <div class="buttons">
+        <a class="btn" href="play/">
+          <span class="en">Play in the browser</span><span class="ru">Играть в браузере</span>
+        </a>
+        <a class="btn secondary" id="download" href="https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases/latest/download/NULL-VOID-windows-x64.zip">
+          <span class="en">Download for Windows</span><span class="ru">Скачать для Windows</span>
+        </a>
+      </div>
+      <span class="meta">
+        <span class="en">The browser version needs a computer with a keyboard (Chrome, Edge, Firefox or Safari).</span>
+        <span class="ru">Для браузерной версии нужен компьютер с клавиатурой (Chrome, Edge, Firefox или Safari).</span>
+      </span>
       <span class="meta">
         <span id="version">0.1.0 Alpha</span> · <span id="size">73 MB</span> · Windows 10/11, 64-bit ·
         <a href="https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases"><span class="en">all releases</span><span class="ru">все версии</span></a>

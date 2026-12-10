@@ -5,6 +5,8 @@ A 2D real-time action platformer where SQL is your tactical interface. Early Alp
 **Website: https://null-void-game.pages.dev** · **[Download the latest version](https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases/latest)**
 
 This repository holds the game's builds (on the Releases page) and its website (`site/`, served by Cloudflare Pages).
+The browser version lives in `site/play/` and runs at https://null-void-game.pages.dev/play/ (built from the private source
+repository with `tools/build-web.ps1`).
 The game's source code is not here.
 
 ## How to start
