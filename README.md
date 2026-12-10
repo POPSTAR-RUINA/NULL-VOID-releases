@@ -2,7 +2,7 @@
 
 A 2D real-time action platformer where SQL is your tactical interface. Early Alpha for Windows.
 
-**[Download the latest version](https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases/latest)**
+**Website: https://null-void-game.pages.dev** · **[Download the latest version](https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases/latest)**
 
 This repository holds the game's builds (on the Releases page) and its website (`site/`, served by Cloudflare Pages).
 The game's source code is not here.
@@ -19,6 +19,7 @@ Needs Windows 10 or 11 (64-bit) and a graphics card with OpenGL 3.3. Nothing els
 ## The website
 
 `site/` is a static page with no build step. Cloudflare Pages settings: framework preset *None*, no build command,
-build output directory `site`. Every push to `main` redeploys it.
+build output directory `site`. Every push to `main` redeploys it to https://null-void-game.pages.dev (project
+`null-void-game`).
 
 © 2026 POPSTAR-RUINA. All rights reserved.
