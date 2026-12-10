@@ -90,6 +90,7 @@ export class World {
     this.machines = scene.machines.map((machine) => ({ ...machine, look: 'Unknown', spin: 0, target: 0, glows: false, turn: 0, clock: 0 }));
     this.props = new Map();
     this.first = true;
+    this.buildStatic();
   }
 
   setDeckOpen(open) { this.deckOpen = open; }
@@ -176,7 +177,75 @@ export class World {
   }
 
   visible(x, y, w, h) {
-    return x < this.width && y < this.height && x + w > 0 && y + h > 0;
+    const target = this.target ?? this;
+    return x < target.width && y < target.height && x + w > 0 && y + h > 0;
+  }
+
+  // The parts that never move are drawn once per run into two canvases, then copied each frame: behind the operator
+  // (rock, rooms, signs, lamp and machine bodies, rubble, slabs, bulkheads, shafts, door frames) and in front (girders,
+  // pipes). Moving parts are drawn over the first in z order: machine wheels and fans, props, door leaves, hatches.
+  buildStatic() {
+    const s = this.scene;
+    const rects = [s.rock, s.pipes, ...s.slabs, ...s.walls, ...s.girders,
+      { x: s.bounds.x - 64, y: s.bounds.y - 64, w: s.bounds.w + 128, h: s.bounds.h + 128 }];
+    const left = Math.floor(Math.min(...rects.map((r) => r.x)));
+    const top = Math.floor(Math.min(...rects.map((r) => r.y)));
+    const right = Math.ceil(Math.max(...rects.map((r) => r.x + r.w)));
+    const bottom = Math.ceil(Math.max(...rects.map((r) => r.y + r.h)));
+    this.origin = { x: left, y: top };
+    this.back = canvas(right - left, bottom - top);
+    this.front = canvas(right - left, bottom - top);
+    this.target = this.back;
+    const b = this.back.getContext('2d');
+    b.imageSmoothingEnabled = false;
+    this.tiled(b, 'structure/rock', s.rock, left, top);
+    for (const room of this.rooms.values()) {
+      this.sprite(b, `rooms/${room.type}`, room.x - left, room.y - top);
+      this.stencil(b, room.label, room.x + 8 - left, room.y + 24 - top, [0.78, 0.7, 0.5], 0.55);
+    }
+    for (const room of this.rooms.values()) {
+      for (const x of [room.w * 0.27, room.w * 0.73]) this.sprite(b, 'props/lamp', room.x + x - 9 - left, room.y - top);
+      for (const x of [4, room.w - 10]) this.sprite(b, 'props/emergency', room.x + x - left, room.y + 34 - top);
+    }
+    for (const m of this.machines) {
+      const body = { Generator: 'machines/generator', Substation: 'machines/substation', VentilationFan: 'machines/fan_housing', SecurityGrid: 'machines/security' }[m.kind] ?? 'machines/medical';
+      this.sprite(b, body, m.x - left, m.y - top);
+    }
+    for (const room of this.rooms.values()) {
+      if (room.rubble) {
+        this.sprite(b, 'props/rubble', room.x + 100 - left, room.y + room.h - 36 - top);
+        this.sprite(b, 'props/rubble', room.x + 176 - left, room.y + room.h - 30 - top);
+      }
+    }
+    for (const slab of s.slabs) this.tiled(b, 'structure/slab', slab, left, top);
+    for (const wall of s.walls) this.tiled(b, 'structure/bulkhead', wall, left, top);
+    for (const door of this.doors) if (door.hatch) this.drawHatchShaft(b, door, left, top);
+    for (const door of this.doors) {
+      if (door.hatch) {
+        b.fillStyle = 'rgb(51,59,66)';
+        b.fillRect(Math.round(door.x + 19 - left), Math.round(door.y - 11 - top), 1, 11);
+      } else {
+        this.sprite(b, 'doors/door_frame', door.x - 16 - left, door.y - 64 - top);
+      }
+    }
+    this.target = this.front;
+    const f = this.front.getContext('2d');
+    f.imageSmoothingEnabled = false;
+    f.globalAlpha = 0.92;
+    for (const girder of s.girders) this.tiled(f, 'foreground/girder', girder, left, top);
+    f.globalAlpha = 1;
+    this.tiled(f, 'foreground/pipes', s.pipes, left, top);
+    this.target = null;
+  }
+
+  copy(ctx, cache, vx, vy) {
+    const sx = vx - this.origin.x;
+    const sy = vy - this.origin.y;
+    const x = Math.max(0, -sx);
+    const y = Math.max(0, -sy);
+    const w = Math.min(this.width - x, cache.width - (sx + x));
+    const h = Math.min(this.height - y, cache.height - (sy + y));
+    if (w > 0 && h > 0) ctx.drawImage(cache, sx + x, sy + y, w, h, x, y, w, h);
   }
 
   // ---- camera (FacilityView: smoothing 4.5/s, limits, the Deck's 27 % shift, 44 px above the feet) ----
@@ -341,35 +410,15 @@ export class World {
         for (let y = startY; y < this.height; y += 420) this.sprite(ctx, name, x, y);
       }
     }
-    this.tiled(ctx, 'structure/rock', this.scene.rock, vx, vy);
   }
 
   drawStructure(ctx, vx, vy) {
-    const scene = this.scene;
     for (const room of this.rooms.values()) {
       room.onScreen = this.visible(room.x - vx - 16, room.y - vy - 16, room.w + 32, room.h + 32);
     }
-    for (const room of this.rooms.values()) {
-      if (!room.onScreen) continue;
-      this.sprite(ctx, `rooms/${room.type}`, room.x - vx, room.y - vy);
-      this.stencil(ctx, room.label, room.x + 8 - vx, room.y + 24 - vy, [0.78, 0.7, 0.5], 0.55);
-    }
-    for (const room of this.rooms.values()) {
-      if (!room.onScreen) continue;
-      for (const x of [room.w * 0.27, room.w * 0.73]) this.sprite(ctx, 'props/lamp', room.x + x - 9 - vx, room.y - vy);
-      for (const x of [4, room.w - 10]) this.sprite(ctx, 'props/emergency', room.x + x - vx, room.y + 34 - vy);
-    }
+    this.copy(ctx, this.back, vx, vy);
     for (const m of this.machines) this.drawMachine(ctx, m, vx, vy);
     for (const prop of this.props.values()) this.drawProp(ctx, prop, vx, vy);
-    for (const room of this.rooms.values()) {
-      if (room.rubble) {
-        this.sprite(ctx, 'props/rubble', room.x + 100 - vx, room.y + room.h - 36 - vy);
-        this.sprite(ctx, 'props/rubble', room.x + 176 - vx, room.y + room.h - 30 - vy);
-      }
-    }
-    for (const slab of scene.slabs) this.tiled(ctx, 'structure/slab', slab, vx, vy);
-    for (const wall of scene.walls) this.tiled(ctx, 'structure/bulkhead', wall, vx, vy);
-    for (const door of this.doors) if (door.hatch) this.drawHatchShaft(ctx, door, vx, vy);
     for (const door of this.doors) this.drawDoor(ctx, door, vx, vy);
     // Dust (z 5, inside the rooms).
     ctx.fillStyle = 'rgba(204,217,217,0.25)';
@@ -382,25 +431,11 @@ export class World {
   drawMachine(ctx, m, vx, vy) {
     const x = m.x - vx;
     const y = m.y - vy;
-    switch (m.kind) {
-      case 'Generator':
-        this.sprite(ctx, 'machines/generator', x, y);
-        this.sprite(ctx, 'machines/generator_wheel', x + 68, y + 26, 4, Math.floor(m.turn) % 4);
-        break;
-      case 'Substation':
-        this.sprite(ctx, 'machines/substation', x, y);
-        break;
-      case 'VentilationFan':
-        this.sprite(ctx, 'machines/fan_housing', x, y);
-        this.sprite(ctx, 'machines/fan_blades', x + 4, y + 4, 4, Math.floor(m.turn) % 4);
-        this.sprite(ctx, 'machines/fan_grille', x + 4, y + 4);
-        break;
-      case 'SecurityGrid':
-        this.sprite(ctx, 'machines/security', x, y);
-        break;
-      default:
-        this.sprite(ctx, 'machines/medical', x, y);
-        break;
+    if (m.kind === 'Generator') {
+      this.sprite(ctx, 'machines/generator_wheel', x + 68, y + 26, 4, Math.floor(m.turn) % 4);
+    } else if (m.kind === 'VentilationFan') {
+      this.sprite(ctx, 'machines/fan_blades', x + 4, y + 4, 4, Math.floor(m.turn) % 4);
+      this.sprite(ctx, 'machines/fan_grille', x + 4, y + 4);
     }
   }
 
@@ -422,13 +457,10 @@ export class World {
     const y = door.y - vy;
     if (door.hatch) {
       this.sprite(ctx, door.openness >= 1 ? 'doors/hatch_open' : 'doors/hatch_closed', x - 20, y - 3);
-      ctx.fillStyle = 'rgb(51,59,66)';
-      ctx.fillRect(Math.round(x + 19), Math.round(y - 11), 1, 11);
       return;
     }
-    this.sprite(ctx, 'doors/door_frame', x - 16, y - 64);
     const hidden = Math.round(56 * door.openness);
-    if (hidden < 56) {
+    if (hidden < 56 && this.visible(x - 10, y - 56, 20, 56)) {
       const leaf = this.art[door.look === 'Breached' ? 'doors/door_breached' : 'doors/door_leaf'];
       ctx.drawImage(leaf, 0, hidden, 20, 56 - hidden, Math.round(x - 10), Math.round(y - 56), 20, 56 - hidden);
     }
@@ -458,10 +490,7 @@ export class World {
       const start = Math.floor((-ox - cable.x - 320) / 820) * 820;
       for (let k = start; cable.x + k + ox < this.width; k += 820) this.sprite(ctx, 'foreground/cables', cable.x + k + ox, cable.y - vy);
     }
-    ctx.globalAlpha = 0.92;
-    for (const girder of this.scene.girders) this.tiled(ctx, 'foreground/girder', girder, vx, vy);
-    ctx.globalAlpha = 1;
-    this.tiled(ctx, 'foreground/pipes', this.scene.pipes, vx, vy);
+    this.copy(ctx, this.front, vx, vy);
   }
 
   // ---- glows (unshaded, added) ----
