@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NULL//VOID</title>
+<meta name="description" content="NULL//VOID: a 2D real-time action platformer where SQL is your tactical interface. Free Alpha for Windows.">
+<meta property="og:title" content="NULL//VOID">
+<meta property="og:description" content="A 2D real-time action platformer where SQL is your tactical interface. Free Alpha for Windows.">
+<meta property="og:image" content="img/arrival-hall.png">
+<meta name="theme-color" content="#050807">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #050807;
+    --panel: #0b100e;
+    --line: #1d2a25;
+    --text: #c9d3cf;
+    --muted: #7d8a85;
+    --green: #78e08f;
+    --amber: #e8b04a;
+    --mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html.ru .en, html:not(.ru) .ru { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 var(--mono);
+  }
+  a { color: var(--green); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+    font-size: 14px; color: var(--muted);
+  }
+  header.top .mark { color: var(--green); letter-spacing: 0.08em; }
+  .lang { display: flex; gap: 6px; }
+  .lang button {
+    font: inherit; font-size: 13px; color: var(--muted); background: none;
+    border: 1px solid var(--line); padding: 4px 10px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); }
+
+  .hero { padding: 56px 0 32px; text-align: center; }
+  .hero h1 {
+    margin: 0; color: var(--green); font-weight: 500;
+    font-size: clamp(44px, 9vw, 88px); letter-spacing: 0.06em;
+    text-shadow: 0 0 24px rgba(120, 224, 143, 0.25);
+  }
+  .hero .tag { margin: 12px auto 0; max-width: 640px; font-size: 18px; color: var(--text); }
+  .hero .status { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+  .download { margin: 32px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 14px 28px; text-decoration: none;
+    color: var(--bg); background: var(--green); font-weight: 600; letter-spacing: 0.04em;
+    border: 1px solid var(--green);
+  }
+  .btn:hover { background: #95eba8; }
+  .download .meta { color: var(--muted); font-size: 13px; }
+
+  figure { margin: 0; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .shot figcaption { color: var(--muted); font-size: 13px; padding: 8px 2px 0; }
+  .hero-shot { margin: 24px 0 8px; }
+
+  section { padding: 40px 0 8px; }
+  h2 {
+    margin: 0 0 16px; font-size: 15px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--amber); text-transform: uppercase;
+  }
+  h2::before { content: "// "; color: var(--muted); }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); background: var(--panel); padding: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--green); font-weight: 600; }
+  .card p { margin: 0; font-size: 14px; color: var(--text); }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .gallery a { display: block; }
+
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+  code { overflow-wrap: anywhere; }
+  p, li { overflow-wrap: break-word; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  kbd {
+    font: inherit; font-size: 13px; color: var(--amber);
+    border: 1px solid var(--line); padding: 1px 6px; background: var(--panel); white-space: nowrap;
+  }
+  table.keys { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.keys td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.keys td:first-child { white-space: nowrap; width: 1%; }
+  .note { color: var(--muted); font-size: 14px; }
+
+  footer {
+    margin-top: 48px; padding: 20px 0 32px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="mark">NULL//VOID</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>NULL//VOID</h1>
+    <p class="tag en">A 2D real-time action platformer where SQL is your tactical interface.</p>
+    <p class="tag ru">Двумерный платформер в реальном времени, где SQL — ваш тактический интерфейс.</p>
+    <p class="status en">Early Alpha · Windows · free</p>
+    <p class="status ru">Ранняя альфа · Windows · бесплатно</p>
+
+    <div class="download">
+      <a class="btn" id="download" href="https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases/latest/download/NULL-VOID-windows-x64.zip">
+        <span class="en">Download for Windows</span><span class="ru">Скачать для Windows</span>
+      </a>
+      <span class="meta">
+        <span id="version">0.1.0 Alpha</span> · <span id="size">73 MB</span> · Windows 10/11, 64-bit ·
+        <a href="https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases"><span class="en">all releases</span><span class="ru">все версии</span></a>
+      </span>
+    </div>
+  </div>
+
+  <figure class="shot hero-shot">
+    <img src="img/arrival-hall.png" width="1280" height="720"
+         alt="The operator standing in R-01 Arrival Hall, an industrial underground room with a ladder and a door to Junction A.">
+  </figure>
+
+  <section>
+    <h2><span class="en">The game</span><span class="ru">Об игре</span></h2>
+    <p class="en">You are an operator inside <strong>ARCHIVE</strong>, a vast abandoned autonomous infrastructure of interconnected
+      underground facilities. You move, jump, dash and climb in real time, and the facility runs on a database:
+      open your Personal Deck, query it, and change the world with SQL while the world keeps moving around you.</p>
+    <p class="ru">Вы — оператор внутри <strong>ARCHIVE</strong>, огромного заброшенного автономного комплекса подземных
+      объектов. Вы бегаете, прыгаете, делаете рывки и лазаете по лестницам в реальном времени, а сам комплекс работает
+      на базе данных: откройте Личную Деку, делайте запросы и меняйте мир через SQL, пока мир вокруг продолжает жить.</p>
+
+    <div class="features" style="margin-top:20px">
+      <div class="card">
+        <h3><span class="en">Real-time movement</span><span class="ru">Движение в реальном времени</span></h3>
+        <p class="en">Run, jump higher by holding, dash, climb ladders and open hatches.</p>
+        <p class="ru">Бег, прыжок выше при удержании, рывок, лестницы и люки.</p>
+      </div>
+      <div class="card">
+        <h3><span class="en">SQL on the Deck</span><span class="ru">SQL на Деке</span></h3>
+        <p class="en">Inspect doors, rooms and entities with SELECT; what your terminal may change, you can UPDATE.</p>
+        <p class="ru">Смотрите двери, комнаты и объекты через SELECT; что разрешено терминалу, можно изменить через UPDATE.</p>
+      </div>
+      <div class="card">
+        <h3><span class="en">Emergency training</span><span class="ru">Экстренное обучение</span></h3>
+        <p class="en">A ten-step training protocol teaches movement, the Deck and your first query.</p>
+        <p class="ru">Протокол из десяти шагов учит движению, работе с Декой и первому запросу.</p>
+      </div>
+      <div class="card">
+        <h3><span class="en">English and Russian</span><span class="ru">Английский и русский</span></h3>
+        <p class="en">The language follows your system. To switch it in the game, you will need a cheat code, like in the old days.</p>
+        <p class="ru">Язык выбирается по системе. Чтобы сменить его в игре, понадобится чит-код — как в старые времена.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Screenshots</span><span class="ru">Скриншоты</span></h2>
+    <div class="gallery">
+      <figure class="shot">
+        <a href="img/deck-sql.png"><img src="img/deck-sql.png" width="1280" height="720" loading="lazy"
+             alt="The Personal Deck open over the game: the schema of the facility's tables and a SELECT returning four rooms."></a>
+        <figcaption class="en">The Personal Deck: query the facility while it keeps running.</figcaption>
+        <figcaption class="ru">Личная Дека: запросы к комплексу, пока он продолжает работать.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/training.png"><img src="img/training.png" width="1280" height="720" loading="lazy"
+             alt="The first task of the Emergency Training Protocol, Motor Calibration, shown over the Arrival Hall."></a>
+        <figcaption class="en">Emergency Training Protocol, step 1 of 10.</figcaption>
+        <figcaption class="ru">Протокол экстренного обучения, шаг 1 из 10.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/map-ru.png"><img src="img/map-ru.png" width="1280" height="720" loading="lazy"
+             alt="The game in Russian, with the facility map open and the message that the cheat code was activated."></a>
+        <figcaption class="en">The map, in Russian, right after the cheat code.</figcaption>
+        <figcaption class="ru">Карта на русском — сразу после чит-кода.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div>
+        <h2><span class="en">How to start</span><span class="ru">Как запустить</span></h2>
+        <ol class="en">
+          <li>Download the zip and unpack it.</li>
+          <li>Open the <code>NULL-VOID</code> folder and run <code>NULL-VOID.exe</code>.</li>
+          <li>Keep the <code>data_NullVoid.Game_windows_x86_64</code> folder next to the exe: the game needs it.</li>
+          <li>If Windows SmartScreen warns about an unknown app, click <em>More info</em> → <em>Run anyway</em>.
+            The Alpha is not code-signed.</li>
+        </ol>
+        <ol class="ru">
+          <li>Скачайте zip и распакуйте его.</li>
+          <li>Откройте папку <code>NULL-VOID</code> и запустите <code>NULL-VOID.exe</code>.</li>
+          <li>Папка <code>data_NullVoid.Game_windows_x86_64</code> должна лежать рядом с exe: без неё игра не запустится.</li>
+          <li>Если Windows SmartScreen предупредит о неизвестном приложении, нажмите <em>Подробнее</em> →
+            <em>Выполнить в любом случае</em>. Альфа-версия не подписана.</li>
+        </ol>
+        <p class="note en" style="margin-top:12px">Needs Windows 10 or 11 (64-bit) and a graphics card with OpenGL 3.3.
+          Nothing else to install.</p>
+        <p class="note ru" style="margin-top:12px">Нужны Windows 10 или 11 (64-бит) и видеокарта с OpenGL 3.3.
+          Больше ничего устанавливать не нужно.</p>
+      </div>
+      <div>
+        <h2><span class="en">Controls</span><span class="ru">Управление</span></h2>
+        <table class="keys">
+          <tr><td><kbd>A</kbd> <kbd>D</kbd></td><td><span class="en">move</span><span class="ru">идти</span></td></tr>
+          <tr><td><kbd>Space</kbd></td><td><span class="en">jump (hold: higher)</span><span class="ru">прыжок (дольше — выше)</span></td></tr>
+          <tr><td><kbd>Shift</kbd></td><td><span class="en">dash</span><span class="ru">рывок</span></td></tr>
+          <tr><td><kbd>W</kbd> <kbd>S</kbd></td><td><span class="en">ladders</span><span class="ru">лестницы</span></td></tr>
+          <tr><td><kbd>F2</kbd></td><td><span class="en">open or close the Deck</span><span class="ru">открыть или закрыть Деку</span></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td><span class="en">run the query</span><span class="ru">выполнить запрос</span></td></tr>
+          <tr><td><kbd>F1</kbd></td><td><span class="en">move with the Deck open</span><span class="ru">двигаться с открытой Декой</span></td></tr>
+          <tr><td><kbd>M</kbd></td><td><span class="en">map</span><span class="ru">карта</span></td></tr>
+          <tr><td><kbd>Esc</kbd></td><td><span class="en">step back, pause</span><span class="ru">назад, пауза</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="en">NULL//VOID is in early Alpha: expect rough edges.</span>
+    <span class="ru">NULL//VOID в ранней альфе: шероховатости будут.</span>
+    <a href="https://github.com/POPSTAR-RUINA/NULL-VOID-releases/releases"><span class="en">Release notes</span><span class="ru">Что нового</span></a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setLang(lang) {
+      root.classList.toggle("ru", lang === "ru");
+      root.lang = lang;
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+      });
+      try { localStorage.setItem("nullvoid-lang", lang); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem("nullvoid-lang"); } catch (e) {}
+    var browser = (navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
+    setLang(saved === "ru" || saved === "en" ? saved : browser);
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
+    });
+
+    // Show the latest release's version and size; the button already points at the latest release.
+    fetch("https://api.github.com/repos/POPSTAR-RUINA/NULL-VOID-releases/releases/latest")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (release) {
+        if (!release) return;
+        var asset = (release.assets || []).filter(function (a) { return /windows-x64\.zip$/.test(a.name); })[0];
+        if (release.name) document.getElementById("version").textContent = release.name.replace(/^NULL\/\/VOID\s*/, "");
+        if (asset) {
+          document.getElementById("size").textContent = Math.round(asset.size / 1e6) + " MB";
+          document.getElementById("download").href = asset.browser_download_url;
+        }
+      })
+      .catch(function () {});
+  })();
+</script>
+</body>
+</html>
